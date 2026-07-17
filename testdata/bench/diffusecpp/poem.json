@@ -1,0 +1,12 @@
+{
+  "model": "/Users/devichand/Desktop/fast-dlms/testdata/models/llada-8b-q4km-diffusecpp.gguf",
+  "n_prompt": 21,
+  "n_generate": 64,
+  "n_reps": 2,
+  "results": [
+    {"scheduler": "low_confidence", "steps": 16, "threads": 8, "elapsed_ms": 34503.5, "tok_per_sec": 1.85, "actual_steps": 16},
+    {"scheduler": "low_confidence", "steps": 16, "threads": 8, "elapsed_ms": 34331.2, "tok_per_sec": 1.86, "actual_steps": 16},
+    {"scheduler": "entropy_exit", "steps": 16, "threads": 8, "elapsed_ms": 32297.5, "tok_per_sec": 1.98, "actual_steps": 16},
+    {"scheduler": "entropy_exit", "steps": 16, "threads": 8, "elapsed_ms": 32300.6, "tok_per_sec": 1.98, "actual_steps": 16}
+  ]
+}

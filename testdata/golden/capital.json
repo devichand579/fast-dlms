@@ -1,0 +1,349 @@
+{
+  "id": "capital",
+  "prompt": "What is the capital of France?",
+  "input_ids": [
+    126080,
+    126346,
+    3840,
+    126347,
+    198,
+    198,
+    2372,
+    341,
+    268,
+    7706,
+    300,
+    11406,
+    30,
+    126348,
+    126346,
+    598,
+    10450,
+    126347,
+    198,
+    198,
+    126336,
+    126336,
+    126336,
+    126336,
+    126336,
+    126336,
+    126336,
+    126336
+  ],
+  "mask_token_id": 126336,
+  "num_prompt_tokens": 20,
+  "gen_len": 8,
+  "seq_len": 28,
+  "hidden_size": 4096,
+  "vocab_size": 126464,
+  "num_hidden_state_layers": 33,
+  "tensors": [
+    {
+      "name": "hidden_states.0",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 0,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.1",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 458752,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.2",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 917504,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.3",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 1376256,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.4",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 1835008,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.5",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 2293760,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.6",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 2752512,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.7",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 3211264,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.8",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 3670016,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.9",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 4128768,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.10",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 4587520,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.11",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 5046272,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.12",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 5505024,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.13",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 5963776,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.14",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 6422528,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.15",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 6881280,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.16",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 7340032,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.17",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 7798784,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.18",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 8257536,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.19",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 8716288,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.20",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 9175040,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.21",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 9633792,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.22",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 10092544,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.23",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 10551296,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.24",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 11010048,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.25",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 11468800,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.26",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 11927552,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.27",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 12386304,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.28",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 12845056,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.29",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 13303808,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.30",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 13762560,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.31",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 14221312,
+      "byte_len": 458752
+    },
+    {
+      "name": "hidden_states.32",
+      "shape": [
+        28,
+        4096
+      ],
+      "byte_offset": 14680064,
+      "byte_len": 458752
+    },
+    {
+      "name": "logits",
+      "shape": [
+        28,
+        126464
+      ],
+      "byte_offset": 15138816,
+      "byte_len": 14163968
+    }
+  ]
+}

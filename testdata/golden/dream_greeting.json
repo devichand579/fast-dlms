@@ -1,0 +1,319 @@
+{
+  "id": "dream_greeting",
+  "prompt": "Say hello in one short sentence.",
+  "input_ids": [
+    151644,
+    8948,
+    198,
+    2610,
+    525,
+    264,
+    10950,
+    17847,
+    13,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    45764,
+    23811,
+    304,
+    825,
+    2805,
+    11652,
+    13,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    151666,
+    151666,
+    151666,
+    151666,
+    151666,
+    151666,
+    151666,
+    151666
+  ],
+  "mask_token_id": 151666,
+  "num_prompt_tokens": 26,
+  "gen_len": 8,
+  "seq_len": 34,
+  "hidden_size": 3584,
+  "vocab_size": 152064,
+  "num_hidden_state_layers": 29,
+  "tensors": [
+    {
+      "name": "hidden_states.0",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 0,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.1",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 487424,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.2",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 974848,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.3",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 1462272,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.4",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 1949696,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.5",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 2437120,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.6",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 2924544,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.7",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 3411968,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.8",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 3899392,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.9",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 4386816,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.10",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 4874240,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.11",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 5361664,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.12",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 5849088,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.13",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 6336512,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.14",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 6823936,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.15",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 7311360,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.16",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 7798784,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.17",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 8286208,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.18",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 8773632,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.19",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 9261056,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.20",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 9748480,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.21",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 10235904,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.22",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 10723328,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.23",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 11210752,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.24",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 11698176,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.25",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 12185600,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.26",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 12673024,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.27",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 13160448,
+      "byte_len": 487424
+    },
+    {
+      "name": "hidden_states.28",
+      "shape": [
+        34,
+        3584
+      ],
+      "byte_offset": 13647872,
+      "byte_len": 487424
+    },
+    {
+      "name": "logits",
+      "shape": [
+        34,
+        152064
+      ],
+      "byte_offset": 14135296,
+      "byte_len": 20680704
+    }
+  ]
+}

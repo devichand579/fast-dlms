@@ -1,0 +1,7 @@
+# torch is intentionally not pinned here: dump_logits.py runs inside
+# .venv created with --system-site-packages specifically to reuse the
+# already-installed torch 2.9.0 rather than downloading a second copy.
+transformers>=4.55
+accelerate>=1.7
+safetensors>=0.5
+huggingface_hub>=0.36

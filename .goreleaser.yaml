@@ -1,0 +1,45 @@
+# goreleaser config for fast-dlms — darwin/arm64 only (the engine is
+# hand-written Metal; there is nothing to release for other platforms).
+# CGO is required (the Metal cgo/ObjC bridge), so releases must be built on
+# a macOS arm64 runner (see .github/workflows/release.yml) — no
+# cross-compilation.
+version: 2
+
+project_name: fastdlms
+
+builds:
+  - id: fastdlms
+    main: ./cmd/fastdlms
+    binary: fastdlms
+    env:
+      - CGO_ENABLED=1
+    goos: [darwin]
+    goarch: [arm64]
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  use: github
+  sort: asc
+
+brews:
+  - name: fastdlms
+    repository:
+      owner: devichand579
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    homepage: https://github.com/devichand579/fast-dlms
+    description: "Diffusion LM inference engine for Apple Silicon (LLaDA, Dream) with an ollama-style CLI"
+    license: MIT
+    dependencies: []
+    install: |
+      bin.install "fastdlms"
+    test: |
+      system "#{bin}/fastdlms", "--help"
