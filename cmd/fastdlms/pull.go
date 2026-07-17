@@ -328,8 +328,7 @@ func downloadSnapshot(repo, destDir string) error {
 	if err != nil {
 		return err
 	}
-	for i, shard := range shards {
-		fmt.Printf("  shard %d/%d: %s\n", i+1, len(shards), shard)
+	for _, shard := range shards {
 		if err := downloadFile(base+shard, filepath.Join(destDir, shard)); err != nil {
 			return err
 		}
@@ -337,8 +336,9 @@ func downloadSnapshot(repo, destDir string) error {
 	return nil
 }
 
-// downloadFile streams url to destPath, skipping the request entirely if a
-// local file of the exact expected size already exists.
+// downloadFile streams url to destPath with a live progress bar, skipping
+// the request entirely if a local file of the exact expected size already
+// exists.
 func downloadFile(url, destPath string) error {
 	resp, err := http.Get(url) //nolint:gosec // url is built from a fixed https://huggingface.co/ prefix + a known repo id, not user-controlled input
 	if err != nil {
@@ -350,7 +350,8 @@ func downloadFile(url, destPath string) error {
 	}
 
 	if st, err := os.Stat(destPath); err == nil && resp.ContentLength > 0 && st.Size() == resp.ContentLength {
-		return nil // already have it
+		fmt.Fprintf(os.Stderr, "  %-38s %s\n", filepath.Base(destPath), dim.Render("already present, skipped"))
+		return nil
 	}
 
 	tmp := destPath + ".part"
@@ -358,13 +359,29 @@ func downloadFile(url, destPath string) error {
 	if err != nil {
 		return fmt.Errorf("create %s: %w", tmp, err)
 	}
-	if _, err := io.Copy(out, resp.Body); err != nil {
+	bar := newProgressBar(filepath.Base(destPath), resp.ContentLength)
+	if _, err := io.Copy(out, &progressReader{r: resp.Body, bar: bar}); err != nil {
 		out.Close()
 		os.Remove(tmp)
 		return fmt.Errorf("download %s: %w", url, err)
 	}
+	bar.Finish()
 	if err := out.Close(); err != nil {
 		return err
 	}
 	return os.Rename(tmp, destPath)
+}
+
+// progressReader feeds byte counts to a progressBar as the body streams.
+type progressReader struct {
+	r    io.Reader
+	bar  *progressBar
+	done int64
+}
+
+func (p *progressReader) Read(b []byte) (int, error) {
+	n, err := p.r.Read(b)
+	p.done += int64(n)
+	p.bar.Update(p.done)
+	return n, err
 }
