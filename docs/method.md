@@ -59,3 +59,19 @@ Exploration budgets and selection scores stay unchanged.
 The CLI runs one model child under a 16 GiB sampled physical-footprint guard and
 a 128 MiB MLX free-allocation cache. Internal pairs are states of the same prompt;
 there is no batching of independent inputs.
+
+## Streaming
+
+Text output streams after candidate selection. Dream/LLaDA expose only the
+chosen trajectory's contiguous resolved prefix; Nemotron exposes only its
+selected causally verified prefix and continuation. Drafts and discarded
+candidates stay hidden. Chunks follow model progress, without artificial
+typing delays. Tokenizer fragments and possible stop-string suffixes are held
+until safe; the final stream matches the returned answer exactly.
+
+The terminal shows loading, warmup and exploration status, then the answer as
+it becomes available. The final summary includes time to first text measured
+from the start of generation, excluding model loading/warmup. Output callbacks
+and flushing count in generation latency. `--no-stream` buffers text, and
+`--json` always returns one final document. Pipes receive plain answer text;
+decorations stay on stderr. `--verbose` exposes model diagnostics.

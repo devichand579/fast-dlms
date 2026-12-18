@@ -46,6 +46,9 @@ def parser():
     run.add_argument("--memory-gib", type=float, default=16, help="Sampled process guard, at most 16 GiB")
     run.add_argument("--memory-report", type=Path, help="Save the sampled process-memory report")
     run.add_argument("--json", action="store_true", help="Return answer, timing, token IDs and search telemetry")
+    run.add_argument("--stream", action=argparse.BooleanOptionalAction, default=True,
+                     help="Stream selected stable text (default); --no-stream buffers the answer")
+    run.add_argument("--verbose", action="store_true", help="Show model-loading and decoder diagnostics")
     return result
 
 
@@ -115,7 +118,8 @@ def main(argv=None):
             request = folder / "request.json"
             request.write_text(json.dumps(dict(model=args.model, model_dir=str(model_dir), bits=args.bits,
                 max_tokens=args.max_tokens, messages=[dict(role="user", content=prompt)], stops=args.stop,
-                json=args.json)))
+                json=args.json, stream=args.stream and not args.json, verbose=args.verbose,
+                memory_gib=args.memory_gib)))
             report = args.memory_report.expanduser().resolve() if args.memory_report else folder / "memory.json"
             report.parent.mkdir(parents=True, exist_ok=True)
             return run_guarded([sys.executable, "-m", "fastdlms.memory", "--memory-gib", str(args.memory_gib),

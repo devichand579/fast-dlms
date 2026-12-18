@@ -9,7 +9,7 @@ Supports **Dream-Coder-7B, Nemotron-Labs-Diffusion-8B and LLaDA-8B-Instruct** at
 
 ![Dream Q4 generating Python binary search through the fast-dlms CLI](docs/assets/demo.gif)
 
-*Real CLI output. Loading shortened; timing is for this prompt. [Capture details](docs/assets/demo.json).*
+*Real streamed CLI output. Loading shortened; timing is for this prompt. [Capture details](docs/assets/demo.json).*
 
 ## Quick start
 
@@ -36,8 +36,10 @@ fastdlms run dream "Explain binary search." --bits 4 -n 256
 live under `~/.fastdlms/models/`; use `--model-dir` or `FASTDLMS_MODELS_DIR` to
 change locations. Checkpoint Python code is never executed. [Model details](docs/models.md).
 
-`run` accepts a prompt or stdin, `--bits 4|6|8`, `-n` for the output cap,
-repeatable `--stop`, `--json`, and `--memory-report`. Nemotron needs at least
+`run` streams the selected candidate's stable text by default. Use `--no-stream`
+for buffered output, `--json` for one final JSON document, or `--verbose` for
+decoder diagnostics. It accepts a prompt or stdin, `--bits 4|6|8`, `-n` for the
+output cap, repeatable `--stop`, and `--memory-report`. Nemotron needs at least
 32 output tokens. The sampled process-memory guard defaults to **16 GiB**;
 `--memory-gib` lowers it. Only one CLI job runs at once. [Method](docs/method.md).
 

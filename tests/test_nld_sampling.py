@@ -22,6 +22,19 @@ class MarkovModel:
 
 
 class Sampling(unittest.TestCase):
+    def test_stream_callback_sees_only_the_selected_verified_continuation(self):
+        from fastdlms.method.nemotron.search import search
+        seen=[]
+        def observe(tokens):
+            seen.append(list(tokens))
+            return False
+        result=search(MarkovModel(),[1]*7,n=65,prefix_tokens=17,task_stop_check=observe)
+        self.assertTrue(seen)
+        self.assertEqual(len(seen[0]),17)
+        for prefix in seen:
+            self.assertEqual(prefix,result['generated_ids'][:len(prefix)])
+            self.assertNotIn(100,prefix)
+
     def test_inverse_cdf_agrees_with_numpy_and_has_expected_frequencies(self):
         probabilities=np.array([.17,.31,.52])
         logits=mx.array(np.repeat(np.log(probabilities)[None],8192,axis=0),mx.float32)

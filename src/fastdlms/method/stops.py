@@ -18,7 +18,7 @@ def resolved_ids(ids,mask,eos_ids):
     return result
 
 
-def wrap_trajectory(iterator,progress,prompt_length,tokenizer,stops,mask,eos_ids):
+def wrap_trajectory(iterator,progress,prompt_length,tokenizer,stops,mask,eos_ids,on_prefix=None):
     sent=None;started=False
     try:
         while True:
@@ -30,6 +30,8 @@ def wrap_trajectory(iterator,progress,prompt_length,tokenizer,stops,mask,eos_ids
                         raise RuntimeError('Archived generator state contract changed')
                     prefix=resolved_ids(local['ids'][prompt_length:],mask,eos_ids)
                     text=tokenizer.decode(prefix,skip_special_tokens=True)
+                    if on_prefix is not None:
+                        on_prefix(text)
                     if first_stop(text,stops) is not None:
                         result=local['result_at_end']('resolved_task_stop')
                         result.update(generated_ids=prefix,output_tokens=len(prefix),

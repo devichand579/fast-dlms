@@ -1,17 +1,782 @@
 {
   "command": "fastdlms run dream \"Write a concise Python binary search function. Code only.\" --bits 4 -n 256",
-  "prompt": "Write a concise Python binary search function. Code only.",
   "model": "dream",
   "bits": 4,
   "max_tokens": 256,
   "captured_stdout": "Certainly! Below is a concise Python implementation of the binary search algorithm:\n\n```python\ndef binary_search(arr, target):\n    \"\"\"\n    Perform binary search on a sorted array to find the target value.\n\n    Parameters:\n    arr (list): A sorted list of elements.\n    target: The element to search for.\n\n    Returns:\n    int: The index of the target element if found, otherwise -1.\n    \"\"\"\n    left, right = 0, len(arr) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return -1\n```\n\nThis function takes a sorted list `arr` and a `target` value as input and returns the index of the `target` if it is found in the list, otherwise it returns `-1`. The function uses the binary search algorithm, which repeatedly divides the search interval in half and compares the middle element with the `target` to determine which half of the list to continue searching in. This process continues until the target is found or the search interval is empty.\n",
+  "actual_streaming": true,
   "output_tokens": 256,
-  "generation_seconds": 4.652,
-  "actual_tok_per_sec": 55.03,
-  "total_wall_seconds": 23.144143583020195,
-  "peak_process_physical_gib": 4.944872118532658,
-  "memory_limit_gib": 16.0,
+  "generation_seconds": 4.41,
+  "actual_tok_per_sec": 58.05,
+  "time_to_first_text_seconds": 0.96,
+  "total_wall_seconds": 20.69603358299355,
+  "peak_process_physical_gib": 4.981783039867878,
+  "memory_limit_gib": 16,
   "input_batch_size": 1,
-  "presentation": "Terminal replay of real CLI output; loading shortened, full generation wait retained. Answer buffer is scrolled after generation, not streamed.",
-  "qualification": "Single demonstration prompt; throughput is not a benchmark average."
+  "terminal_columns": 92,
+  "terminal_rows": 25,
+  "terminal_events": [
+    {
+      "at": 0.08082070798263885,
+      "text": "\u001b[1;36mfast-dlms\u001b[0m  /  dream  /  Q4\r\n\u001b[2mone input \u00b7 16 GiB guard\r\n\r\n\u001b[0m"
+    },
+    {
+      "at": 0.0808386669959873,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  0.0s\u001b[0m"
+    },
+    {
+      "at": 0.21108945799642242,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  0.1s\u001b[0m"
+    },
+    {
+      "at": 0.3325279580021743,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  0.3s\u001b[0m"
+    },
+    {
+      "at": 0.4558004999998957,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  0.4s\u001b[0m"
+    },
+    {
+      "at": 0.5809375419921707,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  0.5s\u001b[0m"
+    },
+    {
+      "at": 0.711161874991376,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  0.6s\u001b[0m"
+    },
+    {
+      "at": 0.8329492500051856,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  0.8s\u001b[0m"
+    },
+    {
+      "at": 0.9624659580003936,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  0.9s\u001b[0m"
+    },
+    {
+      "at": 1.0825384169875178,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  1.0s\u001b[0m"
+    },
+    {
+      "at": 1.2078857079904992,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  1.1s\u001b[0m"
+    },
+    {
+      "at": 1.3342315829941072,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  1.3s\u001b[0m"
+    },
+    {
+      "at": 1.4598582079925109,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  1.4s\u001b[0m"
+    },
+    {
+      "at": 1.5825096250046045,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  1.5s\u001b[0m"
+    },
+    {
+      "at": 1.7075285000028089,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  1.6s\u001b[0m"
+    },
+    {
+      "at": 1.8376133329875302,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  1.8s\u001b[0m"
+    },
+    {
+      "at": 1.965986833005445,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  1.9s\u001b[0m"
+    },
+    {
+      "at": 2.090879583003698,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  2.0s\u001b[0m"
+    },
+    {
+      "at": 2.2209292920015287,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  2.1s\u001b[0m"
+    },
+    {
+      "at": 2.3509716669796035,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  2.3s\u001b[0m"
+    },
+    {
+      "at": 2.481020000006538,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  2.4s\u001b[0m"
+    },
+    {
+      "at": 2.60929679198307,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  2.5s\u001b[0m"
+    },
+    {
+      "at": 2.7393517500022426,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  2.7s\u001b[0m"
+    },
+    {
+      "at": 2.8693834169826005,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  2.8s\u001b[0m"
+    },
+    {
+      "at": 2.999447042006068,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  2.9s\u001b[0m"
+    },
+    {
+      "at": 3.1295151249796618,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  3.0s\u001b[0m"
+    },
+    {
+      "at": 3.2575132499914616,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  3.2s\u001b[0m"
+    },
+    {
+      "at": 3.387593791994732,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  3.3s\u001b[0m"
+    },
+    {
+      "at": 3.5176702500029933,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  3.4s\u001b[0m"
+    },
+    {
+      "at": 3.64083458299865,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  3.6s\u001b[0m"
+    },
+    {
+      "at": 3.765839750005398,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  3.7s\u001b[0m"
+    },
+    {
+      "at": 3.88781391698285,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  3.8s\u001b[0m"
+    },
+    {
+      "at": 4.015852582990192,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  3.9s\u001b[0m"
+    },
+    {
+      "at": 4.1408684169873595,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  4.1s\u001b[0m"
+    },
+    {
+      "at": 4.265855000005104,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  4.2s\u001b[0m"
+    },
+    {
+      "at": 4.390836082980968,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  4.3s\u001b[0m"
+    },
+    {
+      "at": 4.515834499994526,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  4.4s\u001b[0m"
+    },
+    {
+      "at": 4.64589650000562,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  4.6s\u001b[0m"
+    },
+    {
+      "at": 4.775948583002901,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  4.7s\u001b[0m"
+    },
+    {
+      "at": 4.907366500003263,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  4.8s\u001b[0m"
+    },
+    {
+      "at": 5.0328312079946045,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  5.0s\u001b[0m"
+    },
+    {
+      "at": 5.154679625004064,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  5.1s\u001b[0m"
+    },
+    {
+      "at": 5.284743750002235,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  5.2s\u001b[0m"
+    },
+    {
+      "at": 5.414908624981763,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  5.3s\u001b[0m"
+    },
+    {
+      "at": 5.544964041997446,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  5.5s\u001b[0m"
+    },
+    {
+      "at": 5.665816374996211,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  5.6s\u001b[0m"
+    },
+    {
+      "at": 5.788264208007604,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  5.7s\u001b[0m"
+    },
+    {
+      "at": 5.918317667004885,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  5.8s\u001b[0m"
+    },
+    {
+      "at": 6.0483682499907445,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  6.0s\u001b[0m"
+    },
+    {
+      "at": 6.178417666989844,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  6.1s\u001b[0m"
+    },
+    {
+      "at": 6.299147791985888,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  6.2s\u001b[0m"
+    },
+    {
+      "at": 6.4241302919981536,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  6.3s\u001b[0m"
+    },
+    {
+      "at": 6.549147666984936,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  6.5s\u001b[0m"
+    },
+    {
+      "at": 6.674135707988171,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  6.6s\u001b[0m"
+    },
+    {
+      "at": 6.804200457991101,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  6.7s\u001b[0m"
+    },
+    {
+      "at": 6.934258875000523,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  6.9s\u001b[0m"
+    },
+    {
+      "at": 7.057477583002765,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  7.0s\u001b[0m"
+    },
+    {
+      "at": 7.1875580420019105,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  7.1s\u001b[0m"
+    },
+    {
+      "at": 7.317595750006149,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  7.2s\u001b[0m"
+    },
+    {
+      "at": 7.447657499986235,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  7.4s\u001b[0m"
+    },
+    {
+      "at": 7.577742207999108,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  7.5s\u001b[0m"
+    },
+    {
+      "at": 7.707796749979025,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  7.6s\u001b[0m"
+    },
+    {
+      "at": 7.837834332982311,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  7.8s\u001b[0m"
+    },
+    {
+      "at": 7.9678992919798475,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  7.9s\u001b[0m"
+    },
+    {
+      "at": 8.090709666983457,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  8.0s\u001b[0m"
+    },
+    {
+      "at": 8.214185916993301,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  8.1s\u001b[0m"
+    },
+    {
+      "at": 8.34424104198115,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  8.3s\u001b[0m"
+    },
+    {
+      "at": 8.47431137500098,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  8.4s\u001b[0m"
+    },
+    {
+      "at": 8.599134707998019,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  8.5s\u001b[0m"
+    },
+    {
+      "at": 8.724133749987232,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  8.6s\u001b[0m"
+    },
+    {
+      "at": 8.854189292003866,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  8.8s\u001b[0m"
+    },
+    {
+      "at": 8.984266832994763,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  8.9s\u001b[0m"
+    },
+    {
+      "at": 9.114314167003613,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  9.0s\u001b[0m"
+    },
+    {
+      "at": 9.24436616699677,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  9.2s\u001b[0m"
+    },
+    {
+      "at": 9.366072542004986,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  9.3s\u001b[0m"
+    },
+    {
+      "at": 9.496139833005145,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  9.4s\u001b[0m"
+    },
+    {
+      "at": 9.620964500005357,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  9.5s\u001b[0m"
+    },
+    {
+      "at": 9.751024249999318,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  9.7s\u001b[0m"
+    },
+    {
+      "at": 9.882192958000815,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  9.8s\u001b[0m"
+    },
+    {
+      "at": 10.011081375007052,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  9.9s\u001b[0m"
+    },
+    {
+      "at": 10.140840499982005,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  10.1s\u001b[0m"
+    },
+    {
+      "at": 10.270896750007523,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  10.2s\u001b[0m"
+    },
+    {
+      "at": 10.400949582981411,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  10.3s\u001b[0m"
+    },
+    {
+      "at": 10.529600541980471,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  10.4s\u001b[0m"
+    },
+    {
+      "at": 10.65825741700246,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  10.6s\u001b[0m"
+    },
+    {
+      "at": 10.787503542000195,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  10.7s\u001b[0m"
+    },
+    {
+      "at": 10.917558666988043,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  10.8s\u001b[0m"
+    },
+    {
+      "at": 11.047621042001992,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  11.0s\u001b[0m"
+    },
+    {
+      "at": 11.177698166982736,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  11.1s\u001b[0m"
+    },
+    {
+      "at": 11.307426249986747,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  11.2s\u001b[0m"
+    },
+    {
+      "at": 11.437486082984833,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  11.4s\u001b[0m"
+    },
+    {
+      "at": 11.56752954199328,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  11.5s\u001b[0m"
+    },
+    {
+      "at": 11.690753083006712,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  11.6s\u001b[0m"
+    },
+    {
+      "at": 11.820818374981172,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  11.7s\u001b[0m"
+    },
+    {
+      "at": 11.949070749979,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  11.9s\u001b[0m"
+    },
+    {
+      "at": 12.07224308300647,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  12.0s\u001b[0m"
+    },
+    {
+      "at": 12.20232370798476,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  12.1s\u001b[0m"
+    },
+    {
+      "at": 12.33077229198534,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  12.3s\u001b[0m"
+    },
+    {
+      "at": 12.454078999988269,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  12.4s\u001b[0m"
+    },
+    {
+      "at": 12.584141416999046,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  12.5s\u001b[0m"
+    },
+    {
+      "at": 12.714559124986408,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  12.6s\u001b[0m"
+    },
+    {
+      "at": 12.839200707996497,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  12.8s\u001b[0m"
+    },
+    {
+      "at": 12.96575833298266,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  12.9s\u001b[0m"
+    },
+    {
+      "at": 13.087713082990376,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  13.0s\u001b[0m"
+    },
+    {
+      "at": 13.217774374992587,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  13.1s\u001b[0m"
+    },
+    {
+      "at": 13.347830207989318,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  13.3s\u001b[0m"
+    },
+    {
+      "at": 13.477252499986207,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  13.4s\u001b[0m"
+    },
+    {
+      "at": 13.607323917007307,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  13.5s\u001b[0m"
+    },
+    {
+      "at": 13.737389499990968,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  13.7s\u001b[0m"
+    },
+    {
+      "at": 13.867438624991337,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  13.8s\u001b[0m"
+    },
+    {
+      "at": 13.989016707986593,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  13.9s\u001b[0m"
+    },
+    {
+      "at": 14.119067874999018,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  14.0s\u001b[0m"
+    },
+    {
+      "at": 14.249117333005415,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  14.2s\u001b[0m"
+    },
+    {
+      "at": 14.379172249988187,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  14.3s\u001b[0m"
+    },
+    {
+      "at": 14.509316582989413,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Loading checkpoint  14.4s\u001b[0m"
+    },
+    {
+      "at": 14.639373749989318,
+      "text": "\r\u001b[2K\u001b[2m\u283c Loading checkpoint  14.6s\u001b[0m"
+    },
+    {
+      "at": 14.769373707997147,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Loading checkpoint  14.7s\u001b[0m"
+    },
+    {
+      "at": 14.892418125004042,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Loading checkpoint  14.8s\u001b[0m"
+    },
+    {
+      "at": 15.022807875007857,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Loading checkpoint  14.9s\u001b[0m"
+    },
+    {
+      "at": 15.147746125003323,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Loading checkpoint  15.1s\u001b[0m"
+    },
+    {
+      "at": 15.271326749993023,
+      "text": "\r\u001b[2K\u001b[2m\u280f Loading checkpoint  15.2s\u001b[0m"
+    },
+    {
+      "at": 15.40148324999609,
+      "text": "\r\u001b[2K\u001b[2m\u280b Loading checkpoint  15.3s\u001b[0m"
+    },
+    {
+      "at": 15.530822582979454,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Loading checkpoint  15.4s\u001b[0m"
+    },
+    {
+      "at": 15.660883125005057,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Loading checkpoint  15.6s\u001b[0m"
+    },
+    {
+      "at": 15.78250850000768,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Warming model  0.1s\u001b[0m"
+    },
+    {
+      "at": 15.91250745797879,
+      "text": "\r\u001b[2K\u001b[2m\u283c Warming model  0.2s\u001b[0m"
+    },
+    {
+      "at": 16.035835749993566,
+      "text": "\r\u001b[2K\u001b[2m\u2834 Warming model  0.3s\u001b[0m"
+    },
+    {
+      "at": 16.165723707992584,
+      "text": "\r\u001b[2K\u001b[2m\u2826 Exploring eight candidates  0.0s\u001b[0m"
+    },
+    {
+      "at": 16.290773957996862,
+      "text": "\r\u001b[2K\u001b[2m\u2827 Exploring eight candidates  0.2s\u001b[0m"
+    },
+    {
+      "at": 16.420905167004094,
+      "text": "\r\u001b[2K\u001b[2m\u2807 Exploring eight candidates  0.3s\u001b[0m"
+    },
+    {
+      "at": 16.550999667000724,
+      "text": "\r\u001b[2K\u001b[2m\u280f Exploring eight candidates  0.4s\u001b[0m"
+    },
+    {
+      "at": 16.68161987498752,
+      "text": "\r\u001b[2K\u001b[2m\u280b Exploring eight candidates  0.5s\u001b[0m"
+    },
+    {
+      "at": 16.811717375006992,
+      "text": "\r\u001b[2K\u001b[2m\u2819 Exploring eight candidates  0.7s\u001b[0m"
+    },
+    {
+      "at": 16.94181729198317,
+      "text": "\r\u001b[2K\u001b[2m\u2839 Exploring eight candidates  0.8s\u001b[0m"
+    },
+    {
+      "at": 17.07190912499209,
+      "text": "\r\u001b[2K\u001b[2m\u2838 Exploring eight candidates  0.9s\u001b[0m"
+    },
+    {
+      "at": 17.10150337498635,
+      "text": "\r\u001b[2KCertainly! Below is a concise Python implementation of the binary search algorithm:\r\n\r\n```python\r\ndef binary_search(arr, target):\r\n    \"\"\"\r\n    Perform binary search on "
+    },
+    {
+      "at": 17.16293079199386,
+      "text": "a "
+    },
+    {
+      "at": 17.24012216698611,
+      "text": "sorted array to find "
+    },
+    {
+      "at": 17.279800582997268,
+      "text": "the "
+    },
+    {
+      "at": 17.319243499980075,
+      "text": "target "
+    },
+    {
+      "at": 17.402178832999198,
+      "text": "value.\r\n\r\n    Parameters:\r\n    arr "
+    },
+    {
+      "at": 17.44172874998185,
+      "text": "(list): A sorted list of "
+    },
+    {
+      "at": 17.48050120798871,
+      "text": "elements.\r\n    "
+    },
+    {
+      "at": 17.557578874984756,
+      "text": "target: "
+    },
+    {
+      "at": 17.639879791997373,
+      "text": "The element to search "
+    },
+    {
+      "at": 17.791384999989532,
+      "text": "for.\r\n\r\n    "
+    },
+    {
+      "at": 17.82482345798053,
+      "text": "Returns:\r\n    int: The index of the target "
+    },
+    {
+      "at": 17.908955416991375,
+      "text": "element if found, otherwise -1.\r\n    "
+    },
+    {
+      "at": 17.942489874985768,
+      "text": "\"\"\"\r\n    left, right = 0, len(arr) "
+    },
+    {
+      "at": 18.040125957981218,
+      "text": "- "
+    },
+    {
+      "at": 18.082465416984633,
+      "text": "1\r\n\r\n    while left <= right:\r\n        mid "
+    },
+    {
+      "at": 18.129917749989545,
+      "text": "= (left + right) // "
+    },
+    {
+      "at": 18.17621608299669,
+      "text": "2\r\n\r\n        if arr[mid] == target:\r\n            return "
+    },
+    {
+      "at": 18.32778349998989,
+      "text": "mid\r\n"
+    },
+    {
+      "at": 18.359941832983168,
+      "text": "        elif arr[mid] < target:\r\n            left = mid + 1\r\n        else:\r\n            right "
+    },
+    {
+      "at": 18.40011908300221,
+      "text": "= mid - 1\r\n\r\n    return "
+    },
+    {
+      "at": 18.4583340829995,
+      "text": "-1\r\n"
+    },
+    {
+      "at": 18.49086495800293,
+      "text": "```\r\n\r\n"
+    },
+    {
+      "at": 18.53310941698146,
+      "text": "This "
+    },
+    {
+      "at": 18.57861316698836,
+      "text": "function takes a "
+    },
+    {
+      "at": 18.61895299999742,
+      "text": "sorted list `arr` and a `target` "
+    },
+    {
+      "at": 18.780190916993888,
+      "text": "value "
+    },
+    {
+      "at": 18.81907491700258,
+      "text": "as input and returns the index of "
+    },
+    {
+      "at": 18.86122754198732,
+      "text": "the "
+    },
+    {
+      "at": 18.8998459999857,
+      "text": "`target` "
+    },
+    {
+      "at": 18.9384799170075,
+      "text": "if "
+    },
+    {
+      "at": 18.97078279199195,
+      "text": "it "
+    },
+    {
+      "at": 19.11300379197928,
+      "text": "is "
+    },
+    {
+      "at": 19.144832958001643,
+      "text": "found in "
+    },
+    {
+      "at": 19.18422624998493,
+      "text": "the "
+    },
+    {
+      "at": 19.26796508298139,
+      "text": "list, "
+    },
+    {
+      "at": 19.307443333003903,
+      "text": "otherwise it returns "
+    },
+    {
+      "at": 19.387292917002924,
+      "text": "`-1`. "
+    },
+    {
+      "at": 19.391554750007344,
+      "text": "The "
+    },
+    {
+      "at": 19.43032016698271,
+      "text": "function "
+    },
+    {
+      "at": 19.471478416991886,
+      "text": "uses "
+    },
+    {
+      "at": 19.54792691700277,
+      "text": "the binary search algorithm, "
+    },
+    {
+      "at": 19.62981354200747,
+      "text": "which repeatedly divides the search interval in "
+    },
+    {
+      "at": 19.66818629199406,
+      "text": "half "
+    },
+    {
+      "at": 19.73641320798197,
+      "text": "and compares "
+    },
+    {
+      "at": 19.768440916988766,
+      "text": "the middle "
+    },
+    {
+      "at": 19.827063542004908,
+      "text": "element "
+    },
+    {
+      "at": 19.85799049999332,
+      "text": "with "
+    },
+    {
+      "at": 19.936797000002116,
+      "text": "the "
+    },
+    {
+      "at": 19.985282874986297,
+      "text": "`target` "
+    },
+    {
+      "at": 20.025580916990293,
+      "text": "to "
+    },
+    {
+      "at": 20.146011082979385,
+      "text": "determine which half of "
+    },
+    {
+      "at": 20.30621945799794,
+      "text": "the list to continue searching "
+    },
+    {
+      "at": 20.5482999169908,
+      "text": "in. This process continues until the target is found or the search interval is empty."
+    },
+    {
+      "at": 20.551361416990403,
+      "text": "\r\n\r\n\u001b[2m256 tokens  \u00b7  4.41s  \u00b7  58.05 tok/s  \u00b7  first text 0.96s\u001b[0m\r\n"
+    }
+  ],
+  "presentation": "Real pseudo-terminal recording. Loading/warmup compressed; generation and streamed output replayed at recorded timing with 80 ms frames.",
+  "qualification": "One demonstration prompt; this rate is not a benchmark average. Streamed text matches the earlier buffered answer."
 }
