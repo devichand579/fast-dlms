@@ -1,0 +1,126 @@
+{
+  "dream": {
+    "paper_options": {
+      "n": 2048,
+      "steps": 1024,
+      "temperature": 0.1,
+      "strategy": "eb",
+      "gamma": 0.1,
+      "topk": 2,
+      "bd_block": 32,
+      "dus_block": 16,
+      "dus_remask": 0.1,
+      "local_window": 32,
+      "cache_mode": "anchored",
+      "refresh_span": 32,
+      "recent": 64,
+      "lookahead": 512,
+      "dus_repair": false,
+      "greedy_after_steps": 0,
+      "gamma_end": null,
+      "prediction_confidence": "argmax",
+      "phase_rows": "dense",
+      "refresh_window": 0,
+      "refresh_max_mean_commits": 1.25,
+      "router_after_steps": 17,
+      "router_proxy_cap": 0.25,
+      "router_confidence_floor": 0.85,
+      "router_topk_max": 8,
+      "router_confidence_quota": false,
+      "tempered_reveals": true,
+      "greedy_after_selection": true,
+      "structural_guard": "off",
+      "top_p": 1.0,
+      "prefix_cache_phases": 2,
+      "record_commit_confidence": false,
+      "observe_stale_draft": true,
+      "speculative_dense_steps": 2
+    },
+    "stages": [
+      [
+        4,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "samples_per_scheduler": 2,
+    "seed": 42,
+    "model_projection_mode": "none",
+    "defer_head_eval": true,
+    "head_projection_chunks": 1,
+    "candidate_batch_size": 2,
+    "deduplicate_candidate_bodies": true,
+    "share_prefill": true
+  },
+  "nemotron": {
+    "prefix_tokens": 32,
+    "target_temperature": 0.2,
+    "seed": 42,
+    "residual_float32": true,
+    "proposal_block": 32,
+    "refinement_budget": 1,
+    "selection_rule": "proxy",
+    "decoder": "archived nld_stochastic_search.search",
+    "retained_candidate_states": 8
+  },
+  "llada": {
+    "paper_options": {
+      "n": 2048,
+      "steps": 1024,
+      "temperature": 0.1,
+      "strategy": "eb",
+      "gamma": 0.1,
+      "topk": 2,
+      "bd_block": 32,
+      "dus_block": 16,
+      "dus_remask": 0.1,
+      "local_window": 32,
+      "cache_mode": "anchored",
+      "refresh_span": 32,
+      "recent": 64,
+      "lookahead": 512,
+      "dus_repair": false,
+      "greedy_after_steps": 0,
+      "gamma_end": null,
+      "prediction_confidence": "argmax",
+      "phase_rows": "dense",
+      "refresh_window": 0,
+      "refresh_max_mean_commits": 1.25,
+      "router_after_steps": 17,
+      "router_proxy_cap": 0.25,
+      "router_confidence_floor": 0.85,
+      "router_topk_max": 8,
+      "router_confidence_quota": false,
+      "tempered_reveals": true,
+      "greedy_after_selection": true,
+      "structural_guard": "off",
+      "top_p": 1.0,
+      "prefix_cache_phases": 2,
+      "record_commit_confidence": false,
+      "observe_stale_draft": true,
+      "speculative_dense_steps": 2
+    },
+    "stages": [
+      [
+        4,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "samples_per_scheduler": 2,
+    "seed": 42,
+    "model_projection_mode": "none",
+    "defer_head_eval": true,
+    "head_projection_chunks": 1,
+    "candidate_batch_size": 2,
+    "deduplicate_candidate_bodies": true,
+    "share_prefill": true,
+    "adaptation": "Dream archived scheduler/search/router/cache knobs with LLaDA native math and token alignment"
+  }
+}

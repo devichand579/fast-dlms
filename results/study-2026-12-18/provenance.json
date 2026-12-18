@@ -1,0 +1,51 @@
+{
+  "hardware": {
+    "chip": "Apple M5 Pro",
+    "memory_bytes": 25769803776,
+    "macos": "26.5.1",
+    "benchmark_input_batch_size": 1,
+    "sampled_process_memory_limit_gib": 16
+  },
+  "models": {
+    "dream": {
+      "repository": "Dream-org/Dream-Coder-v0-Instruct-7B",
+      "revision": "5d9e88c723af9045f362748b5284bdf43d9c501e"
+    },
+    "nemotron": {
+      "repository": "nvidia/Nemotron-Labs-Diffusion-8B",
+      "revision": "16c67f0560b912e93e0cabb6e0c4f5c3086d95fc"
+    },
+    "llada": {
+      "repository": "GSAI-ML/LLaDA-8B-Instruct",
+      "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+    }
+  },
+  "tasks": {
+    "humaneval_instruct": {
+      "problems": 25,
+      "metric": "pass@1"
+    },
+    "gsm8k": {
+      "problems": 25,
+      "metric": "exact_match,flexible-extract",
+      "strict_metric_also_saved": true
+    }
+  },
+  "evaluation": "lm_eval==0.4.12; zero shot; fixed IDs in subsets.json",
+  "primary_cells": 27,
+  "primary_answers": 1350,
+  "additional_timing_answers": 100,
+  "unique_problems_per_task": 25,
+  "input_batch_size": 1,
+  "throughput": "sum actual visible tokens / sum generation seconds; all candidate and discarded work included",
+  "timing_excludes": [
+    "model loading",
+    "warmup",
+    "offline scoring"
+  ],
+  "baseline_comparison": false,
+  "inference_config": "../../src/fastdlms/method/profiles.json",
+  "inference_config_sha256": "9077163ce8eb7fda0b3fd444737c4345f695e157b88655ac1d7db2db0eda580e",
+  "qualification": "Measurements precede source cleanup. Post-cleanup parity checked one Q4/cap128 answer per model for exact IDs/text/winner; full matrix was not retimed.",
+  "raw_traces_included": false
+}
