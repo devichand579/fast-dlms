@@ -1,0 +1,17 @@
+{
+  "command": "fastdlms run dream \"Write a concise Python binary search function. Code only.\" --bits 4 -n 256",
+  "prompt": "Write a concise Python binary search function. Code only.",
+  "model": "dream",
+  "bits": 4,
+  "max_tokens": 256,
+  "captured_stdout": "Certainly! Below is a concise Python implementation of the binary search algorithm:\n\n```python\ndef binary_search(arr, target):\n    \"\"\"\n    Perform binary search on a sorted array to find the target value.\n\n    Parameters:\n    arr (list): A sorted list of elements.\n    target: The element to search for.\n\n    Returns:\n    int: The index of the target element if found, otherwise -1.\n    \"\"\"\n    left, right = 0, len(arr) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return -1\n```\n\nThis function takes a sorted list `arr` and a `target` value as input and returns the index of the `target` if it is found in the list, otherwise it returns `-1`. The function uses the binary search algorithm, which repeatedly divides the search interval in half and compares the middle element with the `target` to determine which half of the list to continue searching in. This process continues until the target is found or the search interval is empty.\n",
+  "output_tokens": 256,
+  "generation_seconds": 4.652,
+  "actual_tok_per_sec": 55.03,
+  "total_wall_seconds": 23.144143583020195,
+  "peak_process_physical_gib": 4.944872118532658,
+  "memory_limit_gib": 16.0,
+  "input_batch_size": 1,
+  "presentation": "Terminal replay of real CLI output; loading shortened, full generation wait retained. Answer buffer is scrolled after generation, not streamed.",
+  "qualification": "Single demonstration prompt; throughput is not a benchmark average."
+}

@@ -7,6 +7,10 @@ and continue with model-specific caching and self-speculation.
 Supports **Dream-Coder-7B, Nemotron-Labs-Diffusion-8B and LLaDA-8B-Instruct** at
 **Q4/Q6/Q8**. One input at a time; all candidate work counts in generation time.
 
+![Dream Q4 generating Python binary search through the fast-dlms CLI](docs/assets/demo.gif)
+
+*Real CLI output. Loading shortened; timing is for this prompt. [Capture details](docs/assets/demo.json).*
+
 ## Quick start
 
 Requires macOS on Apple Silicon, Python 3.11+, and `curl`. Tested on a 24 GiB Mac.
