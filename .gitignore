@@ -1,39 +1,14 @@
-# Build outputs
-/bin/
-/fastdlms
-dist/
-
-# Metal intermediates — but the COMPILED library is checked in deliberately:
-# it's what lets `go install .../cmd/fastdlms@latest` work on any Apple
-# Silicon machine without requiring full Xcode.app (the go:embed in
-# internal/backend/metal/embed.go needs it present at build time).
-# Regenerate with `make shaders` after editing kernels/*.metal.
-*.air
-*.metallib
-!internal/backend/metal/build/kernels.metallib
-
-# Model weights and large test artifacts (multi-GB; users obtain models
-# via `fastdlms pull`)
-testdata/models/
-testdata/tokenizers/
-*.gguf
-!testdata/gguf_fixtures/*.gguf
-
-# Golden-reference dumps: the .bin tensor dumps are ~35MB each (regenerate
-# with tools/goldenref/dump_logits.py); the small .json sidecars stay
-# committed so the dump format is documented in-repo.
-testdata/golden/*.bin
-
-# diffuse-cpp reference clone (Phase 6 head-to-head; see
-# docs/benchmark-head-to-head.md for how it was built)
-third_party/
-
-# Python golden-reference tooling environment
+.DS_Store
 .venv/
 __pycache__/
-*.pyc
-.hf_offload/
-
-# Local editor/agent state
-.vscode/
-.claude/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.safetensors
+*.gguf
+*.part
+cleanup-manifest.json
+results/40-tps/

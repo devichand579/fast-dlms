@@ -1,0 +1,135 @@
+{
+  "status": "complete",
+  "passes": [
+    {
+      "pass_number": 1,
+      "response_sha256": "38cf74914669e60aeba9c4fbb6f3d923b8fe9890a782218bf9d6900d26b8759e",
+      "actual_tokens": 6821,
+      "generation_seconds": 167.56356708006933,
+      "actual_tok_per_sec": 40.70693957440416,
+      "average_actual_length": 136.42,
+      "matching_final_texts": 50,
+      "matching_generated_ids": 50,
+      "tasks": {
+        "humaneval_instruct": {
+          "correct": 19,
+          "problems": 25,
+          "actual_tokens": 2161,
+          "generation_seconds": 60.73811645508977,
+          "actual_tok_per_sec": 35.5789762034827,
+          "average_actual_length": 86.44
+        },
+        "gsm8k": {
+          "correct": 19,
+          "problems": 25,
+          "actual_tokens": 4660,
+          "generation_seconds": 106.82545062497957,
+          "actual_tok_per_sec": 43.62256346906837,
+          "average_actual_length": 186.4
+        }
+      },
+      "memory_report": {
+        "limit_bytes": 17179869184,
+        "peak_physical_bytes": 6050991080,
+        "mlx_cache_limit_bytes": 134217728,
+        "mlx_memory_guideline_bytes": 15461882265,
+        "poll_seconds": 0.05,
+        "metric": "macOS ri_phys_footprint",
+        "reason": "completed",
+        "samples": 8905,
+        "scope": "Launched benchmark process; use one model process, no worker subprocesses",
+        "supervisor_sha256": "7c0636fb03579daab4d8a7e1cfc56cdc472553479a1221352a0873720fc963c4",
+        "exit_code": 0,
+        "wall_seconds": 530.8533402089961
+      }
+    },
+    {
+      "pass_number": 2,
+      "response_sha256": "36d2b874e0cbbbf5f4bf18b51d549c2121a86eeb75f1c5234571698ed2a42ce2",
+      "actual_tokens": 6821,
+      "generation_seconds": 156.15947741808486,
+      "actual_tok_per_sec": 43.6797055982595,
+      "average_actual_length": 136.42,
+      "matching_final_texts": 50,
+      "matching_generated_ids": 50,
+      "tasks": {
+        "humaneval_instruct": {
+          "correct": 19,
+          "problems": 25,
+          "actual_tokens": 2161,
+          "generation_seconds": 54.2831775850791,
+          "actual_tok_per_sec": 39.809754994777556,
+          "average_actual_length": 86.44
+        },
+        "gsm8k": {
+          "correct": 19,
+          "problems": 25,
+          "actual_tokens": 4660,
+          "generation_seconds": 101.87629983300576,
+          "actual_tok_per_sec": 45.741747664948655,
+          "average_actual_length": 186.4
+        }
+      },
+      "memory_report": {
+        "limit_bytes": 17179869184,
+        "peak_physical_bytes": 5693458904,
+        "mlx_cache_limit_bytes": 134217728,
+        "mlx_memory_guideline_bytes": 15461882265,
+        "poll_seconds": 0.05,
+        "metric": "macOS ri_phys_footprint",
+        "reason": "completed",
+        "samples": 2846,
+        "scope": "Launched benchmark process; use one model process, no worker subprocesses",
+        "supervisor_sha256": "7c0636fb03579daab4d8a7e1cfc56cdc472553479a1221352a0873720fc963c4",
+        "exit_code": 0,
+        "wall_seconds": 169.90926033302094
+      }
+    },
+    {
+      "pass_number": 3,
+      "response_sha256": "f9bff77606238e844d41c7b7aa192f36573133b5fd62c069395e11942cb28945",
+      "actual_tokens": 6821,
+      "generation_seconds": 161.35406779288314,
+      "actual_tok_per_sec": 42.273492656878986,
+      "average_actual_length": 136.42,
+      "matching_final_texts": 50,
+      "matching_generated_ids": 50,
+      "tasks": {
+        "humaneval_instruct": {
+          "correct": 19,
+          "problems": 25,
+          "actual_tokens": 2161,
+          "generation_seconds": 57.94795050000539,
+          "actual_tok_per_sec": 37.29208680123724,
+          "average_actual_length": 86.44
+        },
+        "gsm8k": {
+          "correct": 19,
+          "problems": 25,
+          "actual_tokens": 4660,
+          "generation_seconds": 103.40611729287775,
+          "actual_tok_per_sec": 45.06503214700011,
+          "average_actual_length": 186.4
+        }
+      },
+      "memory_report": {
+        "limit_bytes": 17179869184,
+        "peak_physical_bytes": 5680859728,
+        "mlx_cache_limit_bytes": 134217728,
+        "mlx_memory_guideline_bytes": 15461882265,
+        "poll_seconds": 0.05,
+        "metric": "macOS ri_phys_footprint",
+        "reason": "completed",
+        "samples": 2931,
+        "scope": "Launched benchmark process; use one model process, no worker subprocesses",
+        "supervisor_sha256": "7c0636fb03579daab4d8a7e1cfc56cdc472553479a1221352a0873720fc963c4",
+        "exit_code": 0,
+        "wall_seconds": 174.92839899999672
+      }
+    }
+  ],
+  "pooled_actual_tok_per_sec": 42.185045390726614,
+  "unique_problems_per_task": 25,
+  "quality_denominator": "25 per task per pass; repeats are not new problems",
+  "completed_at": "2026-12-17T22:07:09.953910+00:00"
+}

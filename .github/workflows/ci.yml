@@ -1,32 +1,23 @@
-# CI on every push/PR: build + vet + the full non-real-model test suite on
-# an Apple Silicon runner (macos-14 is arm64; full Xcode preinstalled so
-# `make shaders` works). Real-model golden tests skip automatically when
-# the multi-GB weights are absent, so the suite is runner-safe.
-name: ci
+name: Package and CLI
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
-  test:
-    runs-on: macos-14
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-python@v5
         with:
-          go-version: "1.26"
-
-      - name: Rebuild Metal kernels
-        run: make shaders
-
-      - name: Build
-        run: go build ./...
-
-      - name: Vet
-        run: go vet ./...
-
-      - name: Test
-        run: go test ./... -timeout 15m
+          python-version: '3.12'
+      - run: python -m pip install build
+      - run: python -m build
+      - run: python -m pip install --no-deps -e .
+      - run: fastdlms --help
+      - run: python -m unittest discover -s tests -p test_cli.py -v
+      - run: python -m unittest discover -s tests -p test_download.py -v
+      - run: python -m unittest discover -s tests -p test_streaming.py -v

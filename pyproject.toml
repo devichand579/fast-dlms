@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fast-dlms"
+version = "0.2.0"
+description = "Proxy-guided diffusion language generation on Apple Silicon"
+authors = [{name = "Devichand"}]
+keywords = ["diffusion", "language-models", "mlx", "apple-silicon", "inference"]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "licenses/*.txt"]
+dependencies = ["mlx==0.32.5", "numpy==2.5.5", "transformers==5.27.1"]
+
+[project.optional-dependencies]
+test = ["torch==2.9.1"]
+
+[project.scripts]
+fastdlms = "fastdlms.cli:main"
+
+[project.urls]
+Repository = "https://github.com/devichand579/fast-dlms"
+Issues = "https://github.com/devichand579/fast-dlms/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"fastdlms.method" = ["profiles.json"]
+"fastdlms.models.dream" = ["layout.json"]
